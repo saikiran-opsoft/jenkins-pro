@@ -9,7 +9,7 @@ pipeline {
 
     environment {
         DOCKERHUB_CRED_ID = 'dockerhub-credentials'
-        DOCKERHUB_REPO = 'your-dockerhub-username/simple-docker-webapp'
+        DOCKERHUB_REPO = 'saikiran009/simple-docker-webapp'
         IMAGE_TAG = "${BUILD_NUMBER}"
         CONTAINER_NAME = 'simple-docker-webapp'
         APP_PORT = '8081'
@@ -112,7 +112,7 @@ pipeline {
         stage('Health Check') {
             steps {
                 sh '''
-                    for i in \\$(seq 1 10); do
+                    for i in $(seq 1 10); do
 
                         if curl -sf http://localhost:${APP_PORT}/actuator/health; then
                             echo 'App is healthy'
