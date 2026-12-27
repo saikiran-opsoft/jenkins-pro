@@ -24,8 +24,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/your-username/simple-docker-webapp.git'
+                checkout scm
             }
         }
 
