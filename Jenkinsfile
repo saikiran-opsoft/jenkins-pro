@@ -112,7 +112,7 @@ pipeline {
 
         stage('Health Check') {
             steps {
-                sh """
+                sh '''
                     for i in \\$(seq 1 10); do
 
                         if curl -sf http://localhost:${APP_PORT}/actuator/health; then
@@ -126,7 +126,7 @@ pipeline {
 
                     echo 'Health check failed after retries'
                     exit 1
-                """
+                '''
             }
         }
     }
